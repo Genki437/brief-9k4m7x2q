@@ -816,7 +816,12 @@ document.querySelector('#copy-script').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(text.value);status.textContent='台本をコピーしました。';}
  catch{scriptBox.open=true;text.focus();text.select();status.textContent='全文を選択しました。コピー操作をしてください。';}
 });
-function mark(){const hash=location.hash||'#overview';all('.nav a').forEach(a=>a.getAttribute('href')===hash?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));if(hash==='#script-text')scriptBox.open=true;}
+function mark(){
+ const hash=location.hash||'#overview';
+ all('.nav a').forEach(a=>a.getAttribute('href')===hash?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ if(hash==='#script-text')scriptBox.open=true;
+ if(hash==='#prior-product-prices')document.getElementById('prior-product-prices').closest('details').open=true;
+}
 window.addEventListener('hashchange',mark);mark();
  // --- 2026-12-10 Fermi Tabs & Annual Simulator ---
  const fTabs=all('[data-fermi-tab]');
